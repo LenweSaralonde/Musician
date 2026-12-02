@@ -1,6 +1,11 @@
 Changelog
 =========
 
+v1.9.19.0
+---------
+* Added FlareUI nameplates support.
+* Updated for WoW Midnight 12.1.7.
+
 v1.9.18.2
 ---------
 * Fixed music not playing when the music playing emote is enabled in WoW Forever.
