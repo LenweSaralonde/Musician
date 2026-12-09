@@ -1,6 +1,6 @@
 {
 	"name": "musician-midi-converter",
-	"version": "1.8.11",
+	"version": "1.8.12",
 	"description": "Convert binary MIDI into MUS format for Musician",
 	"main": "js/musician-midi-converter.js",
 	"module": "src/musician-midi-converter.js",
@@ -9,9 +9,6 @@
 		"build:prod": "webpack --mode=production"
 	},
 	"devDependencies": {
-		"@babel/core": "^8.0.1",
-		"@babel/preset-env": "^8.0.2",
-		"babel-loader": "^10.1.1",
 		"webpack": "^5.106.2",
 		"webpack-cli": "^5.0.2"
 	}
