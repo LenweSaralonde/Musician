@@ -116,6 +116,37 @@ function Musician.Utils.GetColorCode(r, g, b)
 	return "|cFF" .. rh .. gh .. bh
 end
 
+--- Escape the UI escape sequences (|c, |T, |H etc.) in a text, so it is rendered as is
+-- @param text (string)
+-- @return escapedText (string)
+function Musician.Utils.EscapeText(text)
+	return (string.gsub(text, '|', '||'))
+end
+
+--- Unescape a text previously escaped with Musician.Utils.EscapeText
+-- @param escapedText (string)
+-- @return text (string)
+function Musician.Utils.UnescapeText(escapedText)
+	return (string.gsub(escapedText, '||', '|'))
+end
+
+--- Set the song title in an edit box, escaped
+-- The max bytes of the edit box are extended to fit the escaped | characters.
+-- @param editBox (EditBox)
+-- @param title (string) Original song title
+function Musician.Utils.SetEditBoxSongTitle(editBox, title)
+	local escapedTitle = Musician.Utils.EscapeText(title)
+	editBox:SetMaxBytes(Musician.Song.MAX_NAME_LENGTH + #escapedTitle - #title)
+	editBox:SetText(escapedTitle)
+end
+
+--- Get the original song title from an edit box
+-- @param editBox (EditBox)
+-- @return title (string)
+function Musician.Utils.GetEditBoxSongTitle(editBox)
+	return Musician.Utils.UnescapeText(editBox:GetText())
+end
+
 --- Format text, adding highlights etc.
 -- @param text (string)
 -- @return formattedText (string)

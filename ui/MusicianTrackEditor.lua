@@ -366,7 +366,7 @@ function Musician.TrackEditor.CreateTrackWidget(trackIndex)
 	-- Track name
 	local trackName
 	if track.name ~= nil and track.name ~= "" then
-		trackName = track.name
+		trackName = Musician.Utils.EscapeText(track.name)
 	else
 		trackName = string.gsub(Musician.Msg.TRACK_NUMBER, '{track}', trackIndex)
 	end

@@ -20,7 +20,7 @@ function Musician.SongLinkImportFrame.Init()
 			sender = Musician.Utils.NormalizePlayerName(sender)
 			local msg = Musician.Msg.LINKS_ERROR[reason] or ''
 			msg = string.gsub(msg, '{player}', Musician.Utils.FormatPlayerName(sender))
-			msg = string.gsub(msg, '{title}', title)
+			msg = string.gsub(msg, '{title}', Musician.Utils.EscapeText(title))
 			Musician.Utils.Error(msg)
 		end)
 end
@@ -84,7 +84,7 @@ local function update(title, playerName)
 	-- A song is not being requested
 	if not requestingSong then
 		-- Set song title
-		frame.songTitle:SetText(title)
+		frame.songTitle:SetText(Musician.Utils.EscapeText(title))
 
 		-- Default hint text
 		frame.hint:SetText(Musician.Msg.LINK_IMPORT_WINDOW_HINT)
@@ -100,7 +100,7 @@ local function update(title, playerName)
 		updateProgression()
 	else
 		-- Set song title
-		frame.songTitle:SetText(requestingSong.title)
+		frame.songTitle:SetText(Musician.Utils.EscapeText(requestingSong.title))
 
 		-- Hide import button
 		frame.importButton:Hide()
@@ -142,7 +142,7 @@ function Musician.SongLinkImportFrame.OnSongLinkClick(event, title, playerName)
 			if friendName then
 				local msg = Musician.Msg.LINKS_ERROR[Musician.SongLinks.errors.offline]
 				msg = string.gsub(msg, '{player}', friendName)
-				msg = string.gsub(msg, '{title}', title)
+				msg = string.gsub(msg, '{title}', Musician.Utils.EscapeText(title))
 				Musician.Utils.Error(msg)
 			end
 		elseif #gameAccountsInfo == 1 then

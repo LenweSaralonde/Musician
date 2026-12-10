@@ -297,7 +297,7 @@ end
 
 local function injectUIData()
 	local frame = MusicianTRPEExportFrame
-	local title = frame.songTitle:GetText()
+	local title = Musician.Utils.GetEditBoxSongTitle(frame.songTitle)
 	local locale = frame.locale.value
 	local icon = frame.preview.selectedIcon
 	local _, object, isExisting = Musician.TRP3E.GetSheetMusicItem(title, locale, icon)
@@ -316,7 +316,7 @@ end
 
 local function updateHint()
 	local frame = MusicianTRPEExportFrame
-	local _, _, isExisting = Musician.TRP3E.GetSheetMusicItem(frame.songTitle:GetText())
+	local _, _, isExisting = Musician.TRP3E.GetSheetMusicItem(Musician.Utils.GetEditBoxSongTitle(frame.songTitle))
 
 	if isExisting then
 		frame.hint:SetText(Musician.Msg.TRPE_EXPORT_WINDOW_HINT_EXISTING)
@@ -402,7 +402,7 @@ function Musician.TRP3E.ShowExportFrame()
 	if not exporting then
 
 		frame.createItem = function()
-			local title = Musician.Utils.NormalizeSongName(frame.songTitle:GetText())
+			local title = Musician.Utils.NormalizeSongName(Musician.Utils.GetEditBoxSongTitle(frame.songTitle))
 			local locale = frame.locale.value
 			local icon = frame.preview.selectedIcon
 			local quantity = frame.addToBag:GetChecked() and tonumber(frame.quantity:GetText())
@@ -420,8 +420,7 @@ function Musician.TRP3E.ShowExportFrame()
 
 		-- Song title
 
-		frame.songTitle:SetMaxBytes(Musician.Song.MAX_NAME_LENGTH)
-		frame.songTitle:SetText(Musician.sourceSong.name)
+		Musician.Utils.SetEditBoxSongTitle(frame.songTitle, Musician.sourceSong.name)
 		frame.songTitle:HighlightText(0)
 		frame.songTitle:SetFocus()
 		frame.songTitle:Enable()
@@ -431,7 +430,7 @@ function Musician.TRP3E.ShowExportFrame()
 		-- Update the exported song title if the source song has changed before starting the export
 		Musician.TRP3E:RegisterMessage(Musician.Events.SourceSongLoaded, function()
 			if not exportingSong then
-				frame.songTitle:SetText(Musician.sourceSong.name)
+				Musician.Utils.SetEditBoxSongTitle(frame.songTitle, Musician.sourceSong.name)
 			end
 		end)
 
