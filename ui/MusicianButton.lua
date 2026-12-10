@@ -184,7 +184,7 @@ function MusicianButton.GetMenu()
 
 		table.insert(menu, {
 			notCheckable = true,
-			text = "\"" .. Musician.sourceSong.name .. "\"",
+			text = "\"" .. Musician.Utils.EscapeText(Musician.sourceSong.name) .. "\"",
 			isTitle = true
 		})
 
@@ -219,7 +219,7 @@ function MusicianButton.GetMenu()
 			if Musician.sourceSong and Musician.streamingSong and Musician.sourceSong.name ~= Musician.streamingSong.name then
 				table.insert(menu, {
 					notCheckable = true,
-					text = "\"" .. Musician.streamingSong.name .. "\"",
+					text = "\"" .. Musician.Utils.EscapeText(Musician.streamingSong.name) .. "\"",
 					isTitle = true
 				})
 			end

@@ -197,7 +197,7 @@ function Musician.Frame.GetDefaultText()
 	defaultText = string.gsub(defaultText, "{shortcut}", shortcut)
 
 	if Musician.sourceSong and Musician.sourceSong.name then
-		local importedText = string.gsub(Musician.Msg.SONG_IMPORTED, "{title}", Musician.sourceSong.name)
+		local importedText = string.gsub(Musician.Msg.SONG_IMPORTED, "{title}", Musician.Utils.EscapeText(Musician.sourceSong.name))
 		defaultText = importedText .. "\n\n" .. defaultText
 	end
 

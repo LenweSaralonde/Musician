@@ -20,7 +20,7 @@ end
 
 local function postLink()
 	local frame = MusicianSongLinkExportFrame
-	local name = Musician.Utils.NormalizeSongName(frame.songTitle:GetText())
+	local name = Musician.Utils.NormalizeSongName(Musician.Utils.GetEditBoxSongTitle(frame.songTitle))
 
 	Musician.sourceSong.name = name
 	Musician.Frame.Clear()
@@ -51,8 +51,7 @@ function Musician.SongLinkExportFrame.Show()
 			postLink()
 		end
 
-		frame.songTitle:SetMaxBytes(Musician.Song.MAX_NAME_LENGTH)
-		frame.songTitle:SetText(Musician.sourceSong.name)
+		Musician.Utils.SetEditBoxSongTitle(frame.songTitle, Musician.sourceSong.name)
 		frame.songTitle:HighlightText(0)
 		frame.songTitle:SetFocus()
 		frame.songTitle:Enable()
@@ -70,7 +69,7 @@ function Musician.SongLinkExportFrame.Show()
 		-- Update the exported song title if the source song has changed before starting the export
 		Musician.SongLinkExportFrame:RegisterMessage(Musician.Events.SourceSongLoaded, function()
 			if not exportingSong then
-				frame.songTitle:SetText(Musician.sourceSong.name)
+				Musician.Utils.SetEditBoxSongTitle(frame.songTitle, Musician.sourceSong.name)
 			end
 		end)
 
